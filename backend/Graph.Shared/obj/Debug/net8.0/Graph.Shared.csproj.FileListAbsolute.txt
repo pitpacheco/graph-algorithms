@@ -1,0 +1,11 @@
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Shared/bin/Debug/net8.0/Graph.Shared.deps.json
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Shared/bin/Debug/net8.0/Graph.Shared.dll
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Shared/bin/Debug/net8.0/Graph.Shared.pdb
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Shared/obj/Debug/net8.0/Graph.Shared.GeneratedMSBuildEditorConfig.editorconfig
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Shared/obj/Debug/net8.0/Graph.Shared.AssemblyInfoInputs.cache
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Shared/obj/Debug/net8.0/Graph.Shared.AssemblyInfo.cs
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Shared/obj/Debug/net8.0/Graph.Shared.csproj.CoreCompileInputs.cache
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Shared/obj/Debug/net8.0/Graph.Shared.dll
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Shared/obj/Debug/net8.0/refint/Graph.Shared.dll
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Shared/obj/Debug/net8.0/Graph.Shared.pdb
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Shared/obj/Debug/net8.0/ref/Graph.Shared.dll

@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Graph.Api/">
+    <Project Path="Graph.Api/Graph_Api.csproj" />
+  </Folder>
+  <Project Path="Graph.Algorithms/Graph.Algorithms.csproj" />
+  <Project Path="Graph.Core/Graph.Core.csproj" />
+  <Project Path="Graph.Shared/Graph.Shared.csproj" />
+  <Project Path="Graph.Tests/Graph.Tests.csproj" />
+</Solution>

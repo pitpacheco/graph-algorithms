@@ -9,3 +9,4 @@
 /Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Core/obj/Debug/net8.0/refint/Graph.Core.dll
 /Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Core/obj/Debug/net8.0/Graph.Core.pdb
 /Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Core/obj/Debug/net8.0/ref/Graph.Core.dll
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Core/obj/Debug/net8.0/Graph.Core.sourcelink.json

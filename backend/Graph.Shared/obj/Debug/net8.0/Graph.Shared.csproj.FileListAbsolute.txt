@@ -9,3 +9,8 @@
 /Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Shared/obj/Debug/net8.0/refint/Graph.Shared.dll
 /Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Shared/obj/Debug/net8.0/Graph.Shared.pdb
 /Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Shared/obj/Debug/net8.0/ref/Graph.Shared.dll
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Shared/bin/Debug/net8.0/Graph.Core.dll
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Shared/bin/Debug/net8.0/Graph.Core.pdb
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Shared/obj/Debug/net8.0/Graph.Shared.csproj.AssemblyReference.cache
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Shared/obj/Debug/net8.0/Graph.Shared.sourcelink.json
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Shared/obj/Debug/net8.0/Graph.Sh.AA0E3F10.Up2Date

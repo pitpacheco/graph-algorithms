@@ -13,3 +13,4 @@
 /Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Algorithms/obj/Debug/net8.0/refint/Graph.Algorithms.dll
 /Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Algorithms/obj/Debug/net8.0/Graph.Algorithms.pdb
 /Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Algorithms/obj/Debug/net8.0/ref/Graph.Algorithms.dll
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Algorithms/obj/Debug/net8.0/Graph.Algorithms.sourcelink.json

@@ -393,6 +393,29 @@
         "build": {
           "build/net8.0/xunit.runner.visualstudio.props": {}
         }
+      },
+      "Graph.Algorithms/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "Graph.Core": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Graph.Algorithms.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Graph.Algorithms.dll": {}
+        }
+      },
+      "Graph.Core/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "compile": {
+          "bin/placeholder/Graph.Core.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Graph.Core.dll": {}
+        }
       }
     }
   },
@@ -903,10 +926,22 @@
         "xunit.runner.visualstudio.3.1.4.nupkg.sha512",
         "xunit.runner.visualstudio.nuspec"
       ]
+    },
+    "Graph.Algorithms/1.0.0": {
+      "type": "project",
+      "path": "../Graph.Algorithms/Graph.Algorithms.csproj",
+      "msbuildProject": "../Graph.Algorithms/Graph.Algorithms.csproj"
+    },
+    "Graph.Core/1.0.0": {
+      "type": "project",
+      "path": "../Graph.Core/Graph.Core.csproj",
+      "msbuildProject": "../Graph.Core/Graph.Core.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net10.0": [
+      "Graph.Algorithms >= 1.0.0",
+      "Graph.Core >= 1.0.0",
       "Microsoft.NET.Test.Sdk >= 17.14.1",
       "coverlet.collector >= 6.0.4",
       "xunit >= 2.9.3",
@@ -938,7 +973,14 @@
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Algorithms/Graph.Algorithms.csproj": {
+              "projectPath": "/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Algorithms/Graph.Algorithms.csproj"
+            },
+            "/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Core/Graph.Core.csproj": {
+              "projectPath": "/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Core/Graph.Core.csproj"
+            }
+          }
         }
       },
       "warningProperties": {

@@ -18,4 +18,9 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Graph.Core\Graph.Core.csproj" />
+    <ProjectReference Include="..\Graph.Algorithms\Graph.Algorithms.csproj" />
+  </ItemGroup>
+
 </Project>

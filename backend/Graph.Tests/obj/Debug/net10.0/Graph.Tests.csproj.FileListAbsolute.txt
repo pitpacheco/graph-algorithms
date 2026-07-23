@@ -93,3 +93,10 @@
 /Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Tests/obj/Debug/net10.0/Graph.Tests.pdb
 /Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Tests/obj/Debug/net10.0/Graph.Tests.genruntimeconfig.cache
 /Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Tests/obj/Debug/net10.0/ref/Graph.Tests.dll
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Tests/bin/Debug/net10.0/.msCoverageSourceRootsMapping_Graph.Tests
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Tests/bin/Debug/net10.0/CoverletSourceRootsMapping_Graph.Tests
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Tests/bin/Debug/net10.0/Graph.Algorithms.dll
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Tests/bin/Debug/net10.0/Graph.Core.dll
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Tests/bin/Debug/net10.0/Graph.Core.pdb
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Tests/bin/Debug/net10.0/Graph.Algorithms.pdb
+/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Tests/obj/Debug/net10.0/Graph.Tests.sourcelink.json

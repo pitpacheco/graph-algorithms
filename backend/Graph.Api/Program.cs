@@ -5,10 +5,12 @@ using Microsoft.Azure.Functions.Worker.OpenTelemetry;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using OpenTelemetry;
+using Graph.Algorithms.Factories;
+using Graph.Core.Factories;
 
 var builder = FunctionsApplication.CreateBuilder(args);
 
-builder.ConfigureFunctionsWebApplication();
+builder.Services.AddSingleton<IGraphAlgorithmFactory, GraphAlgorithmFactory>();
 
 builder.Services.AddOpenTelemetry()
     .UseFunctionsWorkerDefaults()

@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "SxR1Mb/RwB8=",
+  "success": true,
+  "projectFilePath": "/Users/pedropacheco/Developer/graph-algoritms-course/backend/Graph.Shared/Graph.Shared.csproj",
+  "expectedPackageFiles": [
+    "/Users/pedropacheco/.nuget/packages/microsoft.netcore.app.ref/8.0.28/microsoft.netcore.app.ref.8.0.28.nupkg.sha512",
+    "/Users/pedropacheco/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.28/microsoft.aspnetcore.app.ref.8.0.28.nupkg.sha512"
+  ],
+  "logs": []
+}

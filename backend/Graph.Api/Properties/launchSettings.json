@@ -1,9 +1,0 @@
-{
-  "profiles": {
-    "Graph_Api": {
-      "commandName": "Project",
-      "commandLineArgs": "--port 7099",
-      "launchBrowser": false
-    }
-  }
-}

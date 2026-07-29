@@ -16,8 +16,8 @@ interface GraphCanvasProps {
 }
 
 export default function GraphCanvas({ onConnectRequest }: GraphCanvasProps) {
-const {graph, updateNodePosition, removeNode} = useGraphContext();
-const nodes = GraphMapper.toFlowNodes(graph.nodes);
+const {graph, nodeStates,updateNodePosition, removeNode} = useGraphContext();
+const nodes = GraphMapper.toFlowNodes(graph.nodes, nodeStates);
 const edges = GraphMapper.toFlowEdges(graph.edges);
 const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
 useEffect(()=> {

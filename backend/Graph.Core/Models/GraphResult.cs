@@ -8,5 +8,6 @@ public class GraphResult
     public List<string> ShortestPath { get; set; } = new();
     public List<string> Path {get; set;} = new();
     public List<Edge> SpanningTree { get; set; } = new();
+    public List<List<string>> StronglyConnectedComponents { get; set; } = new();
     public double TotalCost { get; set; }
 }  

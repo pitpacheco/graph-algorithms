@@ -12,6 +12,7 @@ using Graph.Core.Interfaces;
 using Graph.Algorithms.ShortestPath;
 using Graph.Algorithms.SpanningTree;
 using Graph.Algorithms.Ordering;
+using Graph.Algorithms.Analysis;
 
 var builder = FunctionsApplication.CreateBuilder(args);
 
@@ -24,7 +25,10 @@ builder.Services.AddSingleton<IGraphAlgorithm, BellmanFordAlgorithm>();
 builder.Services.AddSingleton<IGraphAlgorithm, AStarAlgorithm>();
 builder.Services.AddSingleton<IGraphAlgorithm, PrimAlgorithm>();
 builder.Services.AddSingleton<IGraphAlgorithm, KruskalAlgorithm>();
+builder.Services.AddSingleton<IGraphAlgorithm, KosarajuAlgorithm>();
 builder.Services.AddSingleton<IGraphAlgorithm, TopologicalSortAlgorithm>();
+builder.Services.AddSingleton<IGraphAlgorithm, CycleDetectionAlgorithm>();
+builder.Services.AddSingleton<IGraphAlgorithm, FloydWarshallAlgorithm>();
 
 builder.Services.AddSingleton<IGraphAlgorithmFactory, GraphAlgorithmFactory>();
 

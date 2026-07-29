@@ -1,0 +1,29 @@
+.graph-node{
+    background:white;
+    border:2px solid #666;
+    border-radius:8px;
+    width:70px;
+    height:70px;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.graph-node.selected{
+    border-color:#2563eb;
+    box-shadow: 0 0 10px rgba(37,99,235,.45);
+}
+
+.graph-node.visited{
+    background-color: #fde047;
+}
+
+.graph-node.current{
+    background-color: #60a5fa;
+}
+
+.graph-node.shortest{
+    background-color: #4ade80;
+}

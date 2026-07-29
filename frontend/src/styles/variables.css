@@ -1,0 +1,15 @@
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #1e293b;
+    --background-color: #f8fafc;
+
+    --text-color: #1f2937;
+
+    --border-radius: 8px;
+
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+
+    --font-family: Arial, Helvetica, sans-serif;
+}

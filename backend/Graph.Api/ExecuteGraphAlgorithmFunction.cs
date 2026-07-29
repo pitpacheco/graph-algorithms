@@ -1,4 +1,3 @@
-using System.IO;
 using System.Text.Json;
 using Graph.Core.Factories;
 using Graph.Shared;
@@ -6,7 +5,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Extensions.Logging;
-using System.Threading.Tasks;
 
 namespace Graph.Api;
 

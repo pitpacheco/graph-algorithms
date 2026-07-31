@@ -15,10 +15,12 @@ interface GraphCanvasProps {
     ) => void;
 }
 
+
+
 export default function GraphCanvas({ onConnectRequest }: GraphCanvasProps) {
-const {graph, nodeStates,updateNodePosition, removeNode} = useGraphContext();
-const nodes = GraphMapper.toFlowNodes(graph.nodes, nodeStates);
-const edges = GraphMapper.toFlowEdges(graph.edges);
+const {graph, nodeStates, startNodeId, goalNodeId, edgeStates, updateNodePosition, removeNode} = useGraphContext();
+const nodes = GraphMapper.toFlowNodes(graph.nodes, nodeStates, startNodeId, goalNodeId);
+const edges = GraphMapper.toFlowEdges(graph.edges, edgeStates);
 const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
 useEffect(()=> {
     function handleKeyDown(event: KeyboardEvent){

@@ -2,13 +2,26 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 import type { GraphModel } from "../models/GraphModel";
 import { GraphEditorService } from "../services/GraphEditorService";
 import type { NodeState } from "../models/NodeState";
+import type { EdgeState } from "../models/EdgeState";
 
 interface GraphContextType {
     graph: GraphModel;
     nodeStates: Record<string, NodeState>;
+    startNodeId: string;
+    setStartNodeId: React.Dispatch<
+        React.SetStateAction<string>
+    >;
+    goalNodeId: string;
+    setGoalNodeId: React.Dispatch<
+        React.SetStateAction<string>
+    >;
     setNodeStates: React.Dispatch<
-        React.SetStateAction<
-              Record<string, NodeState>>>;
+    React.SetStateAction<
+    Record<string, NodeState>>>;
+    edgeStates: Record<string, EdgeState>;
+    setEdgeStates: React.Dispatch<
+    React.SetStateAction<
+    Record<string, EdgeState>>>;
     addNode: () => void;
     removeNode: (id: string) => void;
     updateNodePosition: (
@@ -49,9 +62,15 @@ export function GraphProvider({ children }: GraphProviderProps) {
     const [graph, setGraph] = useState<GraphModel>(initialGraph);
     const [nodeStates, setNodeStates] = 
         useState<Record<string, NodeState>>({});
+    const [startNodeId, setStartNodeId] = useState<string>("A");
+    const [goalNodeId, setGoalNodeId] = useState<string>("D");
+
     const addNode = () => {
         setGraph(current => GraphEditorService.addNode(current));
     }
+    const [edgeStates, setEdgeStates] = 
+        useState<Record<string, EdgeState>>({});
+
     const addEdge = (
         sourceId: string,
         targetId: string,
@@ -81,6 +100,12 @@ export function GraphProvider({ children }: GraphProviderProps) {
                 addEdge,
                 nodeStates,
                 setNodeStates,
+                edgeStates,
+                setEdgeStates,
+                startNodeId,
+                setStartNodeId,
+                goalNodeId,
+                setGoalNodeId,
                 }}
         >
             {children}

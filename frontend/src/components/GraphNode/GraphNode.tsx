@@ -44,6 +44,12 @@ function getClassName(state?: NodeStateType){
         case NodeState.ShortestPath:
             className += " shortestPath";
             break;
+        case NodeState.Start:
+            className += " start";
+            break;
+        case NodeState.Goal:
+            className += " goal";
+            break;
     }
     return className;
 }

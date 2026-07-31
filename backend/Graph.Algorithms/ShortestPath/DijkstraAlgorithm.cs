@@ -51,6 +51,7 @@ public class DijkstraAlgorithm : IGraphAlgorithm
         }
         distances[startNodeId] = 0;
         queue.Enqueue(startNodeId, 0);
+        var visitedEdges = new List<Edge>();
         while (queue.Count > 0)
         {
             var current = queue.Dequeue();
@@ -71,6 +72,8 @@ public class DijkstraAlgorithm : IGraphAlgorithm
                 {
                     distances[edge.TargetId] = newDistance;
                     previous[edge.TargetId] = current;
+
+                    visitedEdges.Add(edge);
 
                     queue.Enqueue(edge.TargetId, newDistance);
                 }
@@ -98,6 +101,7 @@ public class DijkstraAlgorithm : IGraphAlgorithm
             Success = true,
             Message = "Shortest path found.",
             VisitedNodes = visited.ToList(),
+            VisitedEdges = visitedEdges,
             ShortestPath = shortestPath,
             TotalCost = goalNodeId == null
                 ? 0

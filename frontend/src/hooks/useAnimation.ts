@@ -1,52 +1,21 @@
-import {useEffect, useRef, useState} from "react";
-import type { AnimationFrame } from "../models/AnimationFrame";
+import {useEffect, useRef } from "react";
 import { useGraphContext } from "../context/GraphContext";
+import { useAnimationContext } from "../context/AnimationContext";
 
 export function useAnimation() {
-    const [frames, setFrames] = useState<AnimationFrame[]>([]);
-    const [currentFrameIndex, setCurrentFrameIndex] = useState(0);
-    const [isPlaying, setIsPlaying] = useState(false);
+    const {frames, currentFrameIndex, isPlaying, speed, 
+            load, play, pause, stop, next, previous,    
+        setCurrentFrameIndex,setIsPlaying, setSpeed } = useAnimationContext();
     const timer = useRef<number | null>(null);
-    const [speed, setSpeed] = useState(700);
-    const {setNodeStates} = useGraphContext();
+    const {setNodeStates, setEdgeStates} = useGraphContext();
     
-    function load(animationFrames: AnimationFrame[]){
-        setFrames(animationFrames);
-        setCurrentFrameIndex(0);
-    }
-
-    function play() {
-        if (frames.length === 0)
-            return;
-        
-        setIsPlaying(true);
-    }
-
-    function pause() {
-        setIsPlaying(false);
-    }
-
-    function stop() {
-        setIsPlaying(false);
-        setCurrentFrameIndex(0);
-    }
-    function next(){
-        setCurrentFrameIndex(currentIndex =>
-            Math.min(currentIndex +1, frames.length -1)
-        );
-    }
-
-    function previous() {
-        setCurrentFrameIndex(currentIndex =>
-            Math.max(currentIndex -1, 0)
-        );
-    }
     const currentFrame = frames[currentFrameIndex];
     useEffect(()=> {
         if(!currentFrame)
             return;
         setNodeStates(currentFrame.nodeStates);
-    },[currentFrame, setNodeStates]);
+        setEdgeStates(currentFrame.edgeStates);
+    },[currentFrame, setNodeStates, setEdgeStates]);
 
     useEffect(()=> {
         if (!isPlaying)
@@ -64,13 +33,13 @@ export function useAnimation() {
             if (timer.current !== null)
                 clearInterval(timer.current);
         };
-    },[isPlaying, frames, speed]);
+    },[isPlaying, frames, speed, setCurrentFrameIndex, setIsPlaying]);
 
     
     return {
         frames,
         currentFrameIndex,
-        currentFrame: currentFrame,
+        currentFrame,
         isPlaying,
         load,
         play,

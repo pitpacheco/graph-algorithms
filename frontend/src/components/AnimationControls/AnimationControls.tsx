@@ -1,44 +1,50 @@
-interface Props {
-    playing: boolean;
-    onPlay: () => void;
-    onPause: () => void;
-    onStop: () => void;
-    onNext: () => void;
-    onPrevious: () => void;
-}
+import { useAnimationContext } from "../../context/AnimationContext";
 
-export default function AnimationControls({
-    playing,
-    onPlay,
-    onPause,
-    onStop,
-    onNext,
-    onPrevious,
-}: Props){
+
+export default function AnimationControls(){
+    const {
+        isPlaying,
+        play,
+        pause,
+        stop,
+        next, 
+        previous,
+        speed,
+        setSpeed,
+        frames,
+        currentFrameIndex,
+    } = useAnimationContext();
     return (
         <div>
-            <button onClick={onPrevious}>
+            <button onClick={previous}>
                 ◀
             </button>
             {
-                playing ?
-                <button onClick={onPause}>
+                isPlaying ?
+                <button onClick={pause}>
                     Pause
                 </button>
                 :
-                <button onClick={onPlay}>
+                <button onClick={play}>
                     Play
                 </button>
             }
             
             
-            <button onClick={onStop}>
+            <button onClick={stop}>
                 Stop
             </button>
-            <button onClick={onNext}>
+            <button onClick={next}>
                 ▶
             </button>
-           
+           <select 
+                value={speed}
+                onChange={(e) => setSpeed(Number(e.target.value))}
+            >
+                <option value={1200}>0.5x</option>
+                <option value={700}>1x</option>
+                <option value={300}>2x</option>
+            </select>
         </div>
     );
 }

@@ -3,32 +3,44 @@ import { GraphService } from "../services/GraphService";
 import type { GraphResult } from "../models/GraphResult";
 import type { GraphExecutionRequest } from "../models/GraphExecutionRequest";
 import { useGraphContext } from "../context/GraphContext";
+import { useAnimationContext } from "../context/AnimationContext";
 import { GraphAnimationService } from "../services/GraphAnimationService";
 
 export function useGraph() {
     const [algorithm, setAlgorithm] = useState("dijkstra");
-    const [startNode, setStartNode] = useState("A");
-    const [goalNode, setGoalNode] = useState("D");
     const [result, setResult] = useState<GraphResult>();
     const [loading, setLoading] = useState(false);
 
-    const {graph} = useGraphContext();
+    const {graph, startNodeId, setStartNodeId, goalNodeId, setGoalNodeId} = useGraphContext();
+    const animation = useAnimationContext();
 
     async function execute(){
             const request: GraphExecutionRequest = {
                 algorithm,
-                startNodeId: startNode,
-                goalNodeId: goalNode,
+                startNodeId,
+                goalNodeId,
                 graph
             };
             setLoading(true);
             try {
                 const { data } = await GraphService.executeAlgorithm(request);
                 setResult(data);
-                const frames = GraphAnimationService.buildVisitedFrames(
-                    data.visitedNodes
-                );
-                loading
+
+                const visitedFrames = 
+                    GraphAnimationService.buildVisitedFrames(
+                        data.visitedNodes,
+                        data.visitedEdges
+                    );
+                const shortestPathFrames = 
+                    GraphAnimationService.buildShortestPathFrames(
+                        data.shortestPath
+                    );
+                const frames = [
+                    ...visitedFrames,
+                    ...shortestPathFrames,
+                ];
+                animation.load(frames);
+                animation.play();
                 setLoading(false);
             } catch (error) {
                 setLoading(false);
@@ -40,14 +52,15 @@ export function useGraph() {
         algorithm,
         setAlgorithm,
         
-        startNode,
-        setStartNode,
+        startNode: startNodeId,
+        setStartNode: setStartNodeId,
         
-        goalNode,
-        setGoalNode,
+        goalNode: goalNodeId,
+        setGoalNode: setGoalNodeId,
 
         result,
         
-        execute
+        execute,
+        loading
     }
 }

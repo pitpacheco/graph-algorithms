@@ -5,33 +5,20 @@ import { useGraphContext } from "../context/GraphContext";
 import { useGraph } from "../hooks/useGraph";
 import EdgeWeightModal from "../components/EdgeWeightModal/EdgeWeightModal";
 import { useGraphEditor } from "../hooks/useGraphEditor";
+import AnimationRunner from "../components/AnimationRunner/AnimationRunner";
+import AnimationControls from "../components/AnimationControls/AnimationControls";
 
 export default function HomePage() {
     const graph = useGraph();
     const editor = useGraphEditor();
     const { graph: graphModel} = useGraphContext();
     const nodes = graphModel.nodes.map(node => node.id);
-    /*
-    
-    const [showEdgeModal, setShowEdgeModal] = useState(false);
-    const [pendingEdge, setPendingEdge] = useState<{
-        source: string;
-        target: string;
-    } | null>(null);
-
-    const { addEdge } = useGraphContext();
-
-    function handleConnectRequest(
-        source: string,
-        target: string,
-    ){
-        setPendingEdge({source, target});
-        setShowEdgeModal(true);
-    }*/
+   
     return (
-        <div>
+        <>
+            <AnimationRunner />
             <h1>Graph Algorithms Visualizer</h1>
-            
+            <AnimationControls />
             <ControlPanel
                     algorithm={graph.algorithm}
                     startNode={graph.startNode}
@@ -58,18 +45,7 @@ export default function HomePage() {
                 target={editor.pendingEdge?.target ?? ""}
                 onCancel={editor.cancelEdgeCreation}
                 onConfirm={editor.confirmEdgeCreation}
-                // onCancel={() => {
-                //     setShowEdgeModal(false)
-                //     setPendingEdge(null);
-                // }}
-                // onConfirm={(weight) => {
-                //     if (!pendingEdge)
-                //         return;
-                //     addEdge(pendingEdge.source, pendingEdge.target, weight);
-                //     setShowEdgeModal(false)
-                //     setPendingEdge(null);
-                // }}
             />
-        </div>
+        </>
     );
 }

@@ -5,6 +5,7 @@ import type { GraphExecutionRequest } from "../models/GraphExecutionRequest";
 import { useGraphContext } from "../context/GraphContext";
 import { useAnimationContext } from "../context/AnimationContext";
 import { GraphAnimationService } from "../services/GraphAnimationService";
+import { useExecutionPolling } from "./useExecutionPolling";
 
 export function useGraph() {
     const [algorithm, setAlgorithm] = useState("dijkstra");
@@ -13,6 +14,7 @@ export function useGraph() {
 
     const {graph, startNodeId, setStartNodeId, goalNodeId, setGoalNodeId} = useGraphContext();
     const animation = useAnimationContext();
+    const polling = useExecutionPolling();
 
     async function execute(){
             const request: GraphExecutionRequest = {
@@ -23,25 +25,35 @@ export function useGraph() {
             };
             setLoading(true);
             try {
-                const { data } = await GraphService.executeAlgorithm(request);
-                setResult(data);
+                const response = await GraphService.executeAlgorithm(request);
+                console.log(response);
+                const graphId = response.data.graphId;
 
-                const visitedFrames = 
-                    GraphAnimationService.buildVisitedFrames(
-                        data.visitedNodes,
-                        data.visitedEdges
-                    );
-                const shortestPathFrames = 
-                    GraphAnimationService.buildShortestPathFrames(
-                        data.shortestPath
-                    );
-                const frames = [
-                    ...visitedFrames,
-                    ...shortestPathFrames,
-                ];
-                animation.load(frames);
-                animation.play();
-                setLoading(false);
+                if (!graphId) {
+                    setLoading(false);
+                    throw new Error("GraphId was not returned by the backend.");
+                }
+
+                polling.start(graphId, execution => {
+                    setResult(execution.result);
+
+                    const visitedFrames = 
+                        GraphAnimationService.buildVisitedFrames(
+                            execution.result.visitedNodes,
+                            execution.result.visitedEdges
+                        );
+                    const shortestPathFrames = 
+                        GraphAnimationService.buildShortestPathFrames(
+                            execution.result.shortestPath
+                        );
+                    const frames = [
+                        ...visitedFrames,
+                        ...shortestPathFrames,
+                    ];
+                    animation.load(frames);
+                    animation.play();
+                    setLoading(false);
+                });
             } catch (error) {
                 setLoading(false);
                 console.error(error);

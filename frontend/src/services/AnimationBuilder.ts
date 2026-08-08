@@ -1,5 +1,5 @@
 import type { AnimationFrame } from "../models/AnimationFrame";
-import type { EdgeState } from "../models/EdgeState";
+import { EdgeState } from "../models/EdgeState";
 import { NodeState } from "../models/NodeState";
 
 export class AnimationBuilder {
@@ -14,9 +14,35 @@ export class AnimationBuilder {
         });
     }
 
-    private visitNode(nodeId: string):AnimationBuilder{
+    public visitNode(nodeId: string):AnimationBuilder{
         this.currentNodeStates[nodeId] = NodeState.Visited;
         this.addFrame();
         return this;
+    }
+
+    public visitEdge(sourceId: string, targetId: string): AnimationBuilder {
+        this.currentEdgeStates[`${sourceId}-${targetId}`] = EdgeState.Traversed;
+        this.addFrame();
+        return this;
+    }
+
+    public shortestPathNode(nodeId: string): AnimationBuilder {
+        this.currentNodeStates[nodeId] = NodeState.ShortestPath;
+        this.addFrame();
+        return this;
+    }
+
+    public shortestPathEdge(
+        sourceId: string,
+        targetId: string,
+    ): AnimationBuilder {
+        this.currentEdgeStates[
+            `${sourceId}-${targetId}`
+        ] = EdgeState.ShortestPath;
+        this.addFrame();
+        return this;
+    }
+    public build(): AnimationFrame[] {
+        return this.frames;
     }
 }

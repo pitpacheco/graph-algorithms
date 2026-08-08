@@ -273,3 +273,6 @@ __pycache__/
 
 .DS_Store
 **/.DS_Store
+
+# sacar azurite y cosas que no se deben subir
+backend/azurite-data/

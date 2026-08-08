@@ -13,6 +13,8 @@ using Graph.Algorithms.ShortestPath;
 using Graph.Algorithms.SpanningTree;
 using Graph.Algorithms.Ordering;
 using Graph.Algorithms.Analysis;
+using Graph.Api.Interfaces;
+using Graph.Api.Services;
 
 var builder = FunctionsApplication.CreateBuilder(args);
 
@@ -31,6 +33,11 @@ builder.Services.AddSingleton<IGraphAlgorithm, CycleDetectionAlgorithm>();
 builder.Services.AddSingleton<IGraphAlgorithm, FloydWarshallAlgorithm>();
 
 builder.Services.AddSingleton<IGraphAlgorithmFactory, GraphAlgorithmFactory>();
+
+builder.Services.AddSingleton<IBlobStorageService, BlobStorageService>();
+builder.Services.AddSingleton<IQueueService, QueueService>();
+builder.Services.AddSingleton<IGraphExecutionService, GraphExecutionService>();
+builder.Services.AddSingleton<INotificationService, NotificationService>();
 
 builder.Services.AddOpenTelemetry()
     .UseFunctionsWorkerDefaults();

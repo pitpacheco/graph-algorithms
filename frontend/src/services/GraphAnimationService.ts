@@ -1,59 +1,44 @@
-import { NodeState } from "../models/NodeState";
-import { EdgeState } from "../models/EdgeState";
 import type { AnimationFrame } from "../models/AnimationFrame";
 import type { Edge } from "../models/Edge";
+import { AnimationBuilder } from "./AnimationBuilder";
 
 export class GraphAnimationService {
     static buildVisitedFrames(
         visitedNodes: string[],
         visitedEdges: Edge[]
     ): AnimationFrame[]{
-        const frames: AnimationFrame[] = [];
-        const currentNodeState: Record<string, NodeState> = {};
-        const currentEdgeState: Record<string, EdgeState> = {};
-        
+        const builder = new AnimationBuilder();
+          
         for(let i = 0; i < visitedNodes.length; i++){
-            const node = visitedNodes[i];
-            currentNodeState[node] = NodeState.Visited;
-
+            builder.visitNode(visitedNodes[i]);
+           
             if(i < visitedEdges.length){
                 const edge = visitedEdges[i];
-                currentEdgeState[
-                    `${edge.sourceId}-${edge.targetId}`
-                ] = EdgeState.Traversed;
+                builder.visitEdge(
+                    edge.sourceId,
+                    edge.targetId
+                );
             }
-            frames.push({
-                nodeStates: {...currentNodeState},
-                edgeStates: {...currentEdgeState}
-            });
         }
-        return frames;
+        return builder.build();
     }
+
     static buildShortestPathFrames(
         shortestPath: string[]
     ): AnimationFrame[]{
-        const frames: AnimationFrame[] = [];
-        const currentNodeState: Record<string, NodeState> = {};
-        const currentEdgeState: Record<string, EdgeState> = {};
-
+        const builder = new AnimationBuilder();
+        
         for(let i = 0; i < shortestPath.length; i++){
-            const node = shortestPath[i];
-            currentNodeState[node] = NodeState.ShortestPath;
+            builder.shortestPathNode(shortestPath[i]);
             
             if (i > 0){
-                const previous = shortestPath[i - 1];
-                currentEdgeState[
-                    `${previous}-${node}`
-                ] = EdgeState.ShortestPath;
+                builder.shortestPathEdge(
+                    shortestPath[i - 1],
+                    shortestPath[i]
+                );
             }
-            
-            frames.push({
-                nodeStates: {...currentNodeState},
-                edgeStates: {...currentEdgeState}
-            });
-
         }
-        return frames;
+        return builder.build();
     }
     static buildSpanningTreeFrames(){}
 }

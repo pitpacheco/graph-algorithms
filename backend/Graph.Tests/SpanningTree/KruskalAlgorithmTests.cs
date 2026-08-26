@@ -6,6 +6,47 @@ namespace Graph.Tests.SpanningTree;
 
 public class KruskalAlgorithmTests
 {
+    private readonly KruskalAlgorithm _algorithm = new();
+
+    [Fact] 
+    public void Should_Build_Minimum_Spanning_Tree() 
+    { 
+        var graph = CreateGraphModel(); 
+        var result = _algorithm.Execute(graph, "A"); 
+        Assert.True(result.Success); 
+        Assert.Equal(3, result.SpanningTree.Count); 
+    } 
+    
+    [Fact] 
+    public void Should_Calculate_Total_Cost() 
+    { 
+        var graph = CreateGraphModel(); 
+        var result = _algorithm.Execute(graph, "A"); 
+        Assert.True(result.Success); 
+        Assert.Equal( result.SpanningTree.Sum(e => e.Weight), result.TotalCost ); 
+    } 
+    
+    [Fact] 
+    public void Should_Fail_When_Graph_Is_Not_Connected() 
+    { 
+        var graph = CreateGraphModel(); 
+        graph.Edges.RemoveAll(e => e.SourceId == "C" || e.TargetId == "C" ); 
+        var result = _algorithm.Execute(graph, "A"); 
+        Assert.False(result.Success); 
+        Assert.Contains("not connected", result.Message); 
+    } 
+    
+    [Fact] 
+    public void Should_Select_Lowest_Weight_Edges() 
+    { 
+        var graph = CreateGraphModel(); 
+        var result = _algorithm.Execute(graph, "A"); 
+        Assert.True(result.Success); 
+        Assert.Equal( result.SpanningTree.Sum(e => e.Weight), result.TotalCost ); 
+        Assert.Equal( graph.Nodes.Count - 1, result.SpanningTree.Count ); 
+    }
+
+
     [Fact]
     public void Kruskal_Should_Build_Minimum_Spanning_Tree()
     {
@@ -41,5 +82,30 @@ public class KruskalAlgorithmTests
         Assert.Equal(3, result.SpanningTree.Count);
 
         Assert.Equal(9, result.TotalCost);
+    }
+
+
+    private GraphModel CreateGraphModel()
+    {
+        var graph = new GraphModel
+        {
+            Nodes =
+            {
+                new Node { Id = "A", Label = "A" },
+                new Node { Id = "B", Label = "B" },
+                new Node { Id = "C", Label = "C" },
+                new Node { Id = "D", Label = "D" }
+            },
+
+            Edges =
+            {
+                new Edge { SourceId = "A", TargetId = "B", Weight = 2 },
+                new Edge { SourceId = "A", TargetId = "C", Weight = 6 },
+                new Edge { SourceId = "B", TargetId = "C", Weight = 3 },
+                new Edge { SourceId = "B", TargetId = "D", Weight = 5 },
+                new Edge { SourceId = "C", TargetId = "D", Weight = 4 }
+            }
+        };
+        return graph;
     }
 }

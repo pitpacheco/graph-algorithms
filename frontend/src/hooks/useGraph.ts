@@ -5,6 +5,8 @@ import type { GraphExecutionRequest } from "../models/GraphExecutionRequest";
 import { useGraphContext } from "../context/GraphContext";
 import { useAnimationContext } from "../context/AnimationContext";
 import { GraphAnimationService } from "../services/GraphAnimationService";
+import { useExecutionPolling } from "./useExecutionPolling";
+import type { AnimationFrame } from "../models/AnimationFrame";
 
 export function useGraph() {
     const [algorithm, setAlgorithm] = useState("dijkstra");
@@ -13,6 +15,7 @@ export function useGraph() {
 
     const {graph, startNodeId, setStartNodeId, goalNodeId, setGoalNodeId} = useGraphContext();
     const animation = useAnimationContext();
+    const polling = useExecutionPolling();
 
     async function execute(){
             const request: GraphExecutionRequest = {
@@ -23,25 +26,59 @@ export function useGraph() {
             };
             setLoading(true);
             try {
-                const { data } = await GraphService.executeAlgorithm(request);
-                setResult(data);
+                const response = await GraphService.executeAlgorithm(request);
+                console.log(response);
+                const graphId = response.data.graphId;
 
-                const visitedFrames = 
-                    GraphAnimationService.buildVisitedFrames(
-                        data.visitedNodes,
-                        data.visitedEdges
-                    );
-                const shortestPathFrames = 
-                    GraphAnimationService.buildShortestPathFrames(
-                        data.shortestPath
-                    );
-                const frames = [
-                    ...visitedFrames,
-                    ...shortestPathFrames,
-                ];
-                animation.load(frames);
-                animation.play();
-                setLoading(false);
+                if (!graphId) {
+                    setLoading(false);
+                    throw new Error("GraphId was not returned by the backend.");
+                }
+
+                polling.start(graphId, execution => {
+                
+                    /*console.log("🔥 EXECUTION COMPLETADA:", execution);
+                    console.log("🔥 RESULT:", execution.result);
+                    console.log("🔥 VISITED NODES:", execution.result.visitedNodes);
+                    console.log("🔥 VISITED EDGES:", execution.result.visitedEdges);
+                    console.log("🔥 SHORTEST PATH:", execution.result.shortestPath);
+                    */
+                    setResult(execution.result);
+
+                    let executionsFrames: AnimationFrame[] = []; 
+                    if (algorithm === "kosaraju"){
+                        executionsFrames = 
+                        GraphAnimationService.buildStronglyConnectedComponentsFrames(
+                            execution.result.stronglyConnectedComponents
+                        );
+
+                    } else {
+                        executionsFrames = 
+                        GraphAnimationService.buildExecutionFrames(
+                            execution.result.executionSteps
+                        );
+                    }
+
+                        
+                    const shortestPathFrames = 
+                        GraphAnimationService.buildShortestPathFrames(
+                            execution.result.shortestPath
+                        );
+                    const spanningTreeFrames = 
+                        GraphAnimationService.buildSpanningTreeFrames(
+                            execution.result.spanningTree
+                        );
+                    const frames = [
+                        ...executionsFrames,
+                        ...shortestPathFrames,
+                        ...spanningTreeFrames,
+                    ];
+                
+                    animation.load(frames);
+                    /*console.log("🔥 SPANNING TREE FRAMES:", spanningTreeFrames);
+                    console.log("🔥 LAST FRAME:", frames[frames.length - 1]);*/
+                    setLoading(false);
+                });
             } catch (error) {
                 setLoading(false);
                 console.error(error);

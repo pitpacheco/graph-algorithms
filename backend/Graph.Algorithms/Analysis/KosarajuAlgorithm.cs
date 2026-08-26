@@ -35,6 +35,8 @@ public class KosarajuAlgorithm : IGraphAlgorithm
         visited.Clear();
 
         var components = new List<List<string>>();
+        var executionSteps = new List<ExecutionStep>();
+        var stepOrder = 0;
         while (stack.Count > 0)
         {
             var current = stack.Pop();
@@ -49,6 +51,15 @@ public class KosarajuAlgorithm : IGraphAlgorithm
                 );
 
                 components.Add(component);
+                foreach (var nodeId in component)
+                {
+                    executionSteps.Add(new ExecutionStep
+                    {
+                        Order = stepOrder++,
+                        Action = "VisitedNode",
+                        NodeId = nodeId
+                    });
+                }
             }
            
         }
@@ -56,7 +67,11 @@ public class KosarajuAlgorithm : IGraphAlgorithm
         {
             Success = true,
             Message = $"{components.Count} strongly connected components found.",
-            StronglyConnectedComponents = components
+            StronglyConnectedComponents = components,
+            VisitedNodes = graph.Nodes
+                                .Select(n => n.Id)
+                                .ToList(),
+            ExecutionSteps = executionSteps
         };
     }
 

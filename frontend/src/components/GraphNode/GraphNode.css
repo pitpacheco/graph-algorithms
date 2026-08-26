@@ -37,3 +37,8 @@
     background-color: #fecaca;
     border-color: #dc2626;
 }
+
+.graph-node.component{
+    background-color: #c084fc;
+    border-color: #9333ea;
+}

@@ -5,36 +5,37 @@ using Xunit;
 namespace Graph.Tests.Traversal;
 public class BreadthFirstSearchAlgorithmTests
 {
+    private readonly BreadthFirstSearchAlgorithm _algorithm = new();
+        // Arrange
+        private GraphModel CreateGraph()
+        {
+            return new GraphModel
+            {
+                Nodes =
+                {
+                    new Node { Id = "A", Label = "A" },
+                    new Node { Id = "B", Label = "B" },
+                    new Node { Id = "C", Label = "C" },
+                    new Node { Id = "D", Label = "D" },
+                    new Node { Id = "E", Label = "E" },
+                    new Node { Id = "F", Label = "F" }
+                },
+                Edges =
+                [
+                    new Edge { SourceId = "A", TargetId = "B", Weight = 2 },
+                    new Edge { SourceId = "A", TargetId = "C", Weight = 5 },
+                    new Edge { SourceId = "B", TargetId = "D", Weight = 3 },
+                    new Edge { SourceId = "B", TargetId = "E", Weight = 1 },
+                    new Edge { SourceId = "C", TargetId = "F", Weight = 2 }
+                ]
+            };
+        }
     [Fact]
     public void BFS_Should_Visit_All_Nodes()
     {
-        // Arrange
-        var graph = new GraphModel
-        {
-            Nodes =
-            {
-                new Node { Id = "A", Label = "A" },
-                new Node { Id = "B", Label = "B" },
-                new Node { Id = "C", Label = "C" },
-                new Node { Id = "D", Label = "D" },
-                new Node { Id = "E", Label = "E" },
-                new Node { Id = "F", Label = "F" }
-            },
-
-            Edges =
-            {
-                new Edge { SourceId = "A", TargetId = "B", Weight = 1 },
-                new Edge { SourceId = "A", TargetId = "C", Weight = 1 },
-                new Edge { SourceId = "B", TargetId = "D", Weight = 1 },
-                new Edge { SourceId = "B", TargetId = "E", Weight = 1 },
-                new Edge { SourceId = "C", TargetId = "F", Weight = 1 }
-            }
-        };
-
-        var bfs = new BreadthFirstSearchAlgorithm();
-
+        var graph = CreateGraph();
         // Act
-        var result = bfs.Execute(graph, "A");
+        var result = _algorithm.Execute(graph, "A", "F");
 
         // Assert
         Assert.Equal(6, result.VisitedNodes.Count);
@@ -48,29 +49,80 @@ public class BreadthFirstSearchAlgorithmTests
     }
 
     [Fact]
-    public void Execute_ShouldReturnFailure_WhenStartNodeDoesNotExist()
+    public void Should_Find_Shortest_Path()
     {
-        // Arrange
-        var graph = new GraphModel
-        {
-            Nodes =
-            {
-                new Node { Id = "A", Label = "A" },
-                new Node { Id = "B", Label = "B" }
-            },
-            Edges =
-            {
-                new Edge { SourceId = "A", TargetId = "B", Weight = 1 }
-            }
-        };
+        var graph = CreateGraph();
 
-        var bfs = new BreadthFirstSearchAlgorithm();
+        var result = _algorithm.Execute(graph, "A", "F");
 
-        // Act
-        var result = bfs.Execute(graph, "C");
-
-        // Assert
-        Assert.False(result.Success);
-        Assert.Equal("Start node C not found in the graph.", result.Message);
+        Assert.True(result.Success);
+        Assert.Equal(["A", "C", "F"], result.ShortestPath);
+        Assert.Equal(2, result.TotalCost);
     }
+
+    [Fact]
+    public void Should_Fail_When_Start_Node_Does_Not_Exist()
+    {
+        var graph = CreateGraph();
+
+        var result = _algorithm.Execute(graph, "X", "F");
+
+        Assert.False(result.Success);
+        Assert.Contains("Start node", result.Message);     
+    }
+
+    [Fact]
+    public void Should_Fail_When_Goal_Node_Does_Not_Exist()
+    {
+        var graph = CreateGraph();
+
+        var result = _algorithm.Execute(graph, "A", "X");
+
+        Assert.False(result.Success);
+        Assert.Contains("Goal node", result.Message);
+    }
+
+    [Fact]
+    public void Should_Fail_When_Goal_Is_Unreachable()
+    {
+        var graph = CreateGraph();
+
+        graph.Edges.RemoveAll(e => e.TargetId == "F");
+
+        var result = _algorithm.Execute(graph, "A", "F");
+
+        Assert.False(result.Success);
+        Assert.Contains("No path", result.Message);
+    }
+
+
+    
+    [Fact]
+    public void Should_Find_Path_With_Fewest_Edges()
+    {
+        var graph = CreateGraph();
+        var result = _algorithm.Execute(graph, "A", "F");
+
+        Assert.True(result.Success);
+        Assert.Equal(["A","C", "F"], result.ShortestPath);
+        Assert.Equal(2, result.TotalCost);
+
+    }
+
+    
+    [Fact]
+    public void Should_Record_ExecutionSteps()
+    {
+        var graph = CreateGraph();
+        var result = _algorithm.Execute(graph, "A", "F");
+
+        Assert.True(result.Success);
+        Assert.NotEmpty(result.ExecutionSteps);
+        Assert.Contains(
+            result.ExecutionSteps,
+            step => step.Action == "VisitedNode"
+        );
+    }
+
+
 }

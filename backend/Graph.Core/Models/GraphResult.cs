@@ -11,4 +11,5 @@ public class GraphResult
     public List<Edge> SpanningTree { get; set; } = new();
     public List<List<string>> StronglyConnectedComponents { get; set; } = new();
     public double TotalCost { get; set; }
+    public List<ExecutionStep> ExecutionSteps {get; set;} = new();
 }  

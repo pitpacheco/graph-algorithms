@@ -1,5 +1,5 @@
 import type { AnimationFrame } from "../models/AnimationFrame";
-import type { EdgeState } from "../models/EdgeState";
+import { EdgeState } from "../models/EdgeState";
 import { NodeState } from "../models/NodeState";
 
 export class AnimationBuilder {
@@ -14,8 +14,62 @@ export class AnimationBuilder {
         });
     }
 
-    private visitNode(nodeId: string):AnimationBuilder{
+    public visitNode(nodeId: string):AnimationBuilder{
         this.currentNodeStates[nodeId] = NodeState.Visited;
+        this.addFrame();
+        return this;
+    }
+
+    public relaxEdge(sourceId: string, targetId: string): AnimationBuilder {
+        this.currentEdgeStates[`${sourceId}-${targetId}`] = EdgeState.Relaxed;
+        this.addFrame();
+        return this;
+    }
+
+    public shortestPathNode(nodeId: string): AnimationBuilder {
+        this.currentNodeStates[nodeId] = NodeState.ShortestPath;
+        this.addFrame();
+        return this;
+    }
+
+    public shortestPathEdge(
+        sourceId: string,
+        targetId: string,
+    ): AnimationBuilder {
+        this.currentEdgeStates[
+            `${sourceId}-${targetId}`
+        ] = EdgeState.ShortestPath;
+        this.addFrame();
+        return this;
+    }
+    public build(): AnimationFrame[] {
+        return this.frames;
+    }
+
+    public spanningTreeEdge(
+        sourceId: string,
+        targetId: string,
+    ): AnimationBuilder{
+        console.log(
+            "🔥 SPANNING TREE EDGE:",
+            sourceId,
+            targetId,
+            "STATE:",
+            EdgeState.SpanningTree
+        );
+        this.currentEdgeStates[
+            `${sourceId}-${targetId}`
+        ] = EdgeState.SpanningTree;
+        this.addFrame();
+        return this;
+    }
+
+    public stronglyConnectedComponent(
+        nodeIds: string[],
+    ): AnimationBuilder {
+        for (const nodeId of nodeIds) {
+            this.currentNodeStates[nodeId] = NodeState.Component;
+        }
         this.addFrame();
         return this;
     }

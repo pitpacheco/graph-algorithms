@@ -24,7 +24,8 @@ export function useExecutionPolling(){
             console.log("🔎 POLLING RESPONSE:", response);
             console.log("🔎 POLLING EXECUTIONS:", response.data);
             const executions = response.data;
-
+            console.log("🔎 POLLING AFTER EXECUTIONS :", 
+                JSON.stringify(executions, null, 2));
             if (executions.length === 0) 
                 return;
 

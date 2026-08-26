@@ -1,3 +1,4 @@
+
 export const NodeState = {
     Normal: "normal",
     Visited: "visited",
@@ -5,6 +6,7 @@ export const NodeState = {
     ShortestPath: "shortestPath",
     Start: "start",
     Goal: "goal",
+    Component: "component",
 } as const;
 
 export type NodeState = typeof NodeState[keyof typeof NodeState];

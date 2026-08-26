@@ -45,6 +45,10 @@ public class AStarAlgorithm: IGraphAlgorithm
         var previous = new Dictionary<string, string?>();
         var openSet = new PriorityQueue<string, double>();
         var closedSet = new HashSet<string>();
+        var visitedEdges = new List<Edge>();
+        var executionSteps = new List<ExecutionStep>();
+        var stepOrder = 0;
+        var path = new List<string>();
 
         var nodeLookup = graph.Nodes.ToDictionary(n => n.Id);
         foreach(var node in graph.Nodes)
@@ -67,18 +71,30 @@ public class AStarAlgorithm: IGraphAlgorithm
             var current = openSet.Dequeue();
             if (closedSet.Contains(current))
                 continue;
+            closedSet.Add(current);
+            executionSteps.Add(new ExecutionStep
+                {
+                    Order = stepOrder++,
+                    Action = "VisitedNode",
+                    NodeId = current
+                });
+
             if (current == goalNodeId)
             {
-                var path = PathBuilder.Build(previous, goalNodeId);
+                
+                path = PathBuilder.Build(previous, goalNodeId);
                 return new GraphResult
                 {
                     Success = true,
                     Message = "Shortest path found.",
+                    VisitedNodes = closedSet.ToList(),
+                    VisitedEdges = visitedEdges,
                     ShortestPath = path,
+                    ExecutionSteps = executionSteps,
                     TotalCost = gScore[goalNodeId]
                 };
             }
-            closedSet.Add(current);
+             
 
             var neighbors = graph.Edges.Where(e => e.SourceId == current);
             foreach(var edge in neighbors)
@@ -91,6 +107,15 @@ public class AStarAlgorithm: IGraphAlgorithm
                 {
                     gScore[neighbor] = tentativeG;
                     previous[neighbor] = current;
+                    visitedEdges.Add(edge);
+                    executionSteps.Add(new ExecutionStep
+                    {
+                        Order = stepOrder++,
+                        Action = "RelaxEdge",
+                        SourceNodeId = edge.SourceId,
+                        TargetNodeId = edge.TargetId,
+                        Weight = edge.Weight
+                    });
                     var heuristic = Heuristic(nodeLookup[neighbor], goalNode);
                     fScore[neighbor] = tentativeG + heuristic;
                     openSet.Enqueue(neighbor, fScore[neighbor]);
@@ -101,6 +126,11 @@ public class AStarAlgorithm: IGraphAlgorithm
         {
             Success = true,
             Message = $"No path was found from '{startNodeId}' to '{goalNodeId}'.",
+            VisitedNodes = closedSet.ToList(),
+            VisitedEdges = visitedEdges,
+            ShortestPath = path,
+            ExecutionSteps = executionSteps,
+            TotalCost = gScore[goalNodeId]
         }; 
     }
 

@@ -52,6 +52,8 @@ public class DijkstraAlgorithm : IGraphAlgorithm
         distances[startNodeId] = 0;
         queue.Enqueue(startNodeId, 0);
         var visitedEdges = new List<Edge>();
+        var executionSteps = new List<ExecutionStep>();
+        var stepOrder = 0;
         while (queue.Count > 0)
         {
             var current = queue.Dequeue();
@@ -60,6 +62,13 @@ public class DijkstraAlgorithm : IGraphAlgorithm
                 continue;
             }
             visited.Add(current);
+            executionSteps.Add(new ExecutionStep
+            {
+               Order = stepOrder++,
+               Action = "VisitedNode",
+               NodeId = current 
+            });
+
             if (current == goalNodeId)
             {
                 break;
@@ -72,8 +81,15 @@ public class DijkstraAlgorithm : IGraphAlgorithm
                 {
                     distances[edge.TargetId] = newDistance;
                     previous[edge.TargetId] = current;
-
-                    visitedEdges.Add(edge);
+                    
+                    executionSteps.Add(new ExecutionStep
+                    {
+                        Order = stepOrder++,
+                        Action = "RelaxEdge",
+                        SourceNodeId = edge.SourceId,
+                        TargetNodeId = edge.TargetId,
+                        Weight = edge.Weight
+                    });
 
                     queue.Enqueue(edge.TargetId, newDistance);
                 }
@@ -105,7 +121,8 @@ public class DijkstraAlgorithm : IGraphAlgorithm
             ShortestPath = shortestPath,
             TotalCost = goalNodeId == null
                 ? 0
-                : distances[goalNodeId]
+                : distances[goalNodeId],
+            ExecutionSteps = executionSteps
         };
     }
 

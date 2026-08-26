@@ -42,6 +42,14 @@ export class GraphMapper {
         return edges.map(edge => {
             const id = `${edge.sourceId}-${edge.targetId}`;
             const state = edgeStates[id]; 
+            /*console.log(
+                "🔥 MAPPER EDGE:",
+                id,
+                "STATE:",
+                state,
+                "SPANNING:",
+                EdgeState.SpanningTree
+            );*/
             let style = {
                 stroke: "#9ca3af",
                 strokeWidth: 2
@@ -53,6 +61,13 @@ export class GraphMapper {
                     strokeWidth: 4
                 };
             }
+            if (state === EdgeState.Relaxed)
+            {
+                style = {
+                    stroke: "#f59e0b",
+                    strokeWidth: 3
+                };
+            }
             if (state === EdgeState.ShortestPath)
             {
                 style = {
@@ -60,14 +75,25 @@ export class GraphMapper {
                     strokeWidth: 5
                 }; 
             }
-
+            if (state === EdgeState.SpanningTree)
+            {
+                style = {
+                    stroke: "#a855f7",
+                    strokeWidth: 5
+                }; 
+            }
+            /*console.log("🔥 FINAL STYLE:", id, style);
+            console.log("🔥 EDGE STATE:", id, state);*/
             return {
                     id,
                     source: edge.sourceId,
                     target: edge.targetId,
                     label: edge.weight.toString(),
                     style,
-                    animated: state === EdgeState.Traversed || state === EdgeState.ShortestPath,
+                    animated: state === EdgeState.Relaxed || 
+                              state === EdgeState.Traversed || 
+                              state === EdgeState.ShortestPath || 
+                              state === EdgeState.SpanningTree, 
                     labelStyle: {
                         fontWeight: "bold",
                         fontSize: 14

@@ -50,6 +50,9 @@ function getClassName(state?: NodeStateType){
         case NodeState.Goal:
             className += " goal";
             break;
+        case NodeState.Component:
+            className += " component";
+            break;
     }
     return className;
 }

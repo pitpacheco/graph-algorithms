@@ -1,23 +1,31 @@
 import type { AnimationFrame } from "../models/AnimationFrame";
 import type { Edge } from "../models/Edge";
+import type { ExecutionStep } from "../models/ExecutionStep";
 import { AnimationBuilder } from "./AnimationBuilder";
 
 export class GraphAnimationService {
-    static buildVisitedFrames(
-        visitedNodes: string[],
-        visitedEdges: Edge[]
+    static buildExecutionFrames(
+        executionSteps: ExecutionStep[]
     ): AnimationFrame[]{
         const builder = new AnimationBuilder();
+
+        const orderedSteps = [...executionSteps].sort((a, b) => a.order - b.order);
           
-        for(let i = 0; i < visitedNodes.length; i++){
-            builder.visitNode(visitedNodes[i]);
-           
-            if(i < visitedEdges.length){
-                const edge = visitedEdges[i];
-                builder.visitEdge(
-                    edge.sourceId,
-                    edge.targetId
-                );
+        for(const step of orderedSteps){
+            switch (step.action){
+                case 'VisitedNode':
+                    if(step.nodeId){
+                        builder.visitNode(step.nodeId);
+                    }
+                    break;
+                case 'RelaxEdge':
+                    if(step.sourceNodeId && step.targetNodeId){
+                        builder.relaxEdge(
+                            step.sourceNodeId,
+                            step.targetNodeId
+                        );
+                    }   
+                    break;
             }
         }
         return builder.build();
@@ -40,5 +48,28 @@ export class GraphAnimationService {
         }
         return builder.build();
     }
-    static buildSpanningTreeFrames(){}
+    static buildSpanningTreeFrames(
+        spanningTree: Edge[]
+    ): AnimationFrame[] {
+        const builder = new AnimationBuilder();
+
+        for (const edge of spanningTree){
+            builder.spanningTreeEdge(
+                edge.sourceId, 
+                edge.targetId
+            );
+        }
+        return builder.build();
+    }
+
+    static buildStronglyConnectedComponentsFrames(
+        components: string[][]
+    ): AnimationFrame[] {
+        const builder = new AnimationBuilder();
+
+        for (const component of components){
+            builder.stronglyConnectedComponent(component);
+        }
+        return builder.build();
+    }
 }

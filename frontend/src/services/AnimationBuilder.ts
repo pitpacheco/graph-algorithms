@@ -20,8 +20,8 @@ export class AnimationBuilder {
         return this;
     }
 
-    public visitEdge(sourceId: string, targetId: string): AnimationBuilder {
-        this.currentEdgeStates[`${sourceId}-${targetId}`] = EdgeState.Traversed;
+    public relaxEdge(sourceId: string, targetId: string): AnimationBuilder {
+        this.currentEdgeStates[`${sourceId}-${targetId}`] = EdgeState.Relaxed;
         this.addFrame();
         return this;
     }
@@ -44,5 +44,33 @@ export class AnimationBuilder {
     }
     public build(): AnimationFrame[] {
         return this.frames;
+    }
+
+    public spanningTreeEdge(
+        sourceId: string,
+        targetId: string,
+    ): AnimationBuilder{
+        console.log(
+            "🔥 SPANNING TREE EDGE:",
+            sourceId,
+            targetId,
+            "STATE:",
+            EdgeState.SpanningTree
+        );
+        this.currentEdgeStates[
+            `${sourceId}-${targetId}`
+        ] = EdgeState.SpanningTree;
+        this.addFrame();
+        return this;
+    }
+
+    public stronglyConnectedComponent(
+        nodeIds: string[],
+    ): AnimationBuilder {
+        for (const nodeId of nodeIds) {
+            this.currentNodeStates[nodeId] = NodeState.Component;
+        }
+        this.addFrame();
+        return this;
     }
 }

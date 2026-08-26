@@ -6,6 +6,7 @@ import { useGraphContext } from "../context/GraphContext";
 import { useAnimationContext } from "../context/AnimationContext";
 import { GraphAnimationService } from "../services/GraphAnimationService";
 import { useExecutionPolling } from "./useExecutionPolling";
+import type { AnimationFrame } from "../models/AnimationFrame";
 
 export function useGraph() {
     const [algorithm, setAlgorithm] = useState("dijkstra");
@@ -35,23 +36,47 @@ export function useGraph() {
                 }
 
                 polling.start(graphId, execution => {
+                
+                    /*console.log("🔥 EXECUTION COMPLETADA:", execution);
+                    console.log("🔥 RESULT:", execution.result);
+                    console.log("🔥 VISITED NODES:", execution.result.visitedNodes);
+                    console.log("🔥 VISITED EDGES:", execution.result.visitedEdges);
+                    console.log("🔥 SHORTEST PATH:", execution.result.shortestPath);
+                    */
                     setResult(execution.result);
 
-                    const visitedFrames = 
-                        GraphAnimationService.buildVisitedFrames(
-                            execution.result.visitedNodes,
-                            execution.result.visitedEdges
+                    let executionsFrames: AnimationFrame[] = []; 
+                    if (algorithm === "kosaraju"){
+                        executionsFrames = 
+                        GraphAnimationService.buildStronglyConnectedComponentsFrames(
+                            execution.result.stronglyConnectedComponents
                         );
+
+                    } else {
+                        executionsFrames = 
+                        GraphAnimationService.buildExecutionFrames(
+                            execution.result.executionSteps
+                        );
+                    }
+
+                        
                     const shortestPathFrames = 
                         GraphAnimationService.buildShortestPathFrames(
                             execution.result.shortestPath
                         );
+                    const spanningTreeFrames = 
+                        GraphAnimationService.buildSpanningTreeFrames(
+                            execution.result.spanningTree
+                        );
                     const frames = [
-                        ...visitedFrames,
+                        ...executionsFrames,
                         ...shortestPathFrames,
+                        ...spanningTreeFrames,
                     ];
+                
                     animation.load(frames);
-                    animation.play();
+                    /*console.log("🔥 SPANNING TREE FRAMES:", spanningTreeFrames);
+                    console.log("🔥 LAST FRAME:", frames[frames.length - 1]);*/
                     setLoading(false);
                 });
             } catch (error) {

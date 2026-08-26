@@ -17,7 +17,7 @@ export default function AlgorithmSelector({
                 <option value="dfs">DFS</option>
                 <option value="bfs">BFS</option>
                 <option value="dijkstra">Dijkstra</option>
-                <option value="bellman-ford">Bellman-Ford</option>
+                <option value="bellmanford">Bellman-Ford</option>
                 <option value="astar">A*</option>
                 <option value="prim">Prim</option>
                 <option value="kruskal">Kruskal</option>

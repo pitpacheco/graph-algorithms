@@ -50,8 +50,8 @@ const initialGraph: GraphModel = {
     ],
     edges: [
         { sourceId: "A", targetId: "B", weight: 2 },
-        { sourceId: "A", targetId: "C", weight: 5 },
-        { sourceId: "B", targetId: "D", weight: 3 },
+        { sourceId: "B", targetId: "C", weight: 5 },
+        { sourceId: "C", targetId: "A", weight: 3 },
         { sourceId: "C", targetId: "D", weight: 1 },
     ]  
 };

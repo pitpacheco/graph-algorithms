@@ -37,6 +37,10 @@ public class BellmanFordAlgorithm: IGraphAlgorithm
         var distances = new Dictionary<string, double>();
         // Camino recorrido
         var previous = new Dictionary<string, string?>();
+
+        var visitedEdges = new List<Edge>();
+        var executionSteps = new List<ExecutionStep>();
+        var stepOrder =0;
         
         foreach(var node in graph.Nodes)
         {
@@ -52,11 +56,28 @@ public class BellmanFordAlgorithm: IGraphAlgorithm
                 if (distances[edge.SourceId] == double.PositiveInfinity)
                     continue;
 
+                executionSteps.Add(new ExecutionStep
+                {
+                    Order = stepOrder++,
+                    Action = "VisitedNode", 
+                    NodeId = edge.SourceId
+                });
+
                 var newDistance = distances[edge.SourceId] + edge.Weight;
                 if (newDistance < distances[edge.TargetId])
                 {
                     distances[edge.TargetId] = newDistance;
                     previous[edge.TargetId] = edge.SourceId;
+
+                    visitedEdges.Add(edge);
+                    executionSteps.Add(new ExecutionStep
+                    {
+                        Order = stepOrder++,
+                        Action = "RelaxEdge",
+                        SourceNodeId = edge.SourceId,
+                        TargetNodeId = edge.TargetId,
+                        Weight = edge.Weight
+                    });
                 }
             }
         }
@@ -65,6 +86,13 @@ public class BellmanFordAlgorithm: IGraphAlgorithm
         {
             if (distances[edge.SourceId] == double.PositiveInfinity)
                 continue;
+            
+            executionSteps.Add(new ExecutionStep
+            {
+                Order = stepOrder++,
+                Action = "VisitedNode", 
+                NodeId = edge.SourceId
+            });
 
             var newDistance = distances[edge.SourceId] + edge.Weight;
 
@@ -105,8 +133,16 @@ public class BellmanFordAlgorithm: IGraphAlgorithm
         {
             Success = true,
             Message = "Shortest path found.",
+            VisitedNodes = graph.Nodes
+                    .Where(n => distances[n.Id] != double.PositiveInfinity)
+                    .Select(n => n.Id)
+                    .ToList(),
+            VisitedEdges = visitedEdges,
             ShortestPath = path,
-            TotalCost = goalNodeId == null ? 0 : distances[goalNodeId]
+            ExecutionSteps = executionSteps,
+            TotalCost = goalNodeId == null 
+                ? 0 
+                : distances[goalNodeId]
         };
     }
 }

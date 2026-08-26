@@ -21,8 +21,17 @@ public class PrimAlgorithm : IGraphAlgorithm
         var visited = new HashSet<string>();
         var queue = new PriorityQueue<Edge, double>();
         var tree = new List<Edge>();
+        var visitedEdges = new List<Edge>();
+        var executionSteps = new List<ExecutionStep>();
+        var stepOrder = 0;
         double totalCost = 0;
         visited.Add(startNodeId);
+        executionSteps.Add(new ExecutionStep
+        {
+           Order = stepOrder++,
+           Action = "VisitedNode",
+           NodeId = startNodeId 
+        });
 
         foreach(var edge in graph.Edges.Where(e => e.SourceId == startNodeId))
         {
@@ -36,9 +45,24 @@ public class PrimAlgorithm : IGraphAlgorithm
                 continue;
 
             tree.Add(edge);
+            visitedEdges.Add(edge);
             totalCost += edge.Weight;
+            executionSteps.Add(new ExecutionStep
+            {
+                Order = stepOrder++,
+                Action = "RelaxEdge",
+                SourceNodeId = edge.SourceId,
+                TargetNodeId = edge.TargetId,
+                Weight = edge.Weight
+            });
 
             visited.Add(edge.TargetId);
+            executionSteps.Add(new ExecutionStep
+            {
+                Order = stepOrder++,
+                Action = "VisitedNode",
+                NodeId = edge.TargetId
+            });
 
             var neighbors = graph.Edges.Where(e => e.SourceId == edge.TargetId);
 
@@ -51,11 +75,26 @@ public class PrimAlgorithm : IGraphAlgorithm
             }
         }
 
+        if (visited.Count != graph.Nodes.Count)
+        {
+            return new GraphResult
+            {
+              Success = false,
+              Message = "The graph is not connected. Prim cannot build a spanning tree.",
+              VisitedNodes = visited.ToList(),
+              SpanningTree = tree,
+              TotalCost = totalCost  
+            };
+        }
+
         return new GraphResult
         {
             Success = true,
             Message = "Minimum Spanning Tree build successfully",
+            VisitedNodes = visited.ToList(),
+            VisitedEdges =visitedEdges,
             SpanningTree = tree,
+            ExecutionSteps = executionSteps,
             TotalCost = totalCost
         };
     }

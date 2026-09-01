@@ -24,7 +24,7 @@ const edges = GraphMapper.toFlowEdges(graph.edges, edgeStates);
 const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
 useEffect(()=> {
     function handleKeyDown(event: KeyboardEvent){
-        if(event.key !== "Delete")
+        if(event.key !== "Delete" && event.key !== "Backspace")
             return;
 
         if(!selectedNodeId)

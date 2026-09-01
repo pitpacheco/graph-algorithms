@@ -6,7 +6,7 @@ import { useGraphContext } from "../context/GraphContext";
 import { useAnimationContext } from "../context/AnimationContext";
 import { GraphAnimationService } from "../services/GraphAnimationService";
 import { useExecutionPolling } from "./useExecutionPolling";
-import type { AnimationFrame } from "../models/AnimationFrame";
+//import type { AnimationFrame } from "../models/AnimationFrame";
 
 export function useGraph() {
     const [algorithm, setAlgorithm] = useState("dijkstra");
@@ -45,34 +45,8 @@ export function useGraph() {
                     */
                     setResult(execution.result);
 
-                    let executionsFrames: AnimationFrame[] = []; 
-                    if (algorithm === "kosaraju"){
-                        executionsFrames = 
-                        GraphAnimationService.buildStronglyConnectedComponentsFrames(
-                            execution.result.stronglyConnectedComponents
-                        );
-
-                    } else {
-                        executionsFrames = 
-                        GraphAnimationService.buildExecutionFrames(
-                            execution.result.executionSteps
-                        );
-                    }
-
-                        
-                    const shortestPathFrames = 
-                        GraphAnimationService.buildShortestPathFrames(
-                            execution.result.shortestPath
-                        );
-                    const spanningTreeFrames = 
-                        GraphAnimationService.buildSpanningTreeFrames(
-                            execution.result.spanningTree
-                        );
-                    const frames = [
-                        ...executionsFrames,
-                        ...shortestPathFrames,
-                        ...spanningTreeFrames,
-                    ];
+                    const frames = GraphAnimationService.buildAlgorithmFrames(algorithm, execution.result);
+                    //console.log("🔥 FRAMES:", frames);
                 
                     animation.load(frames);
                     /*console.log("🔥 SPANNING TREE FRAMES:", spanningTreeFrames);

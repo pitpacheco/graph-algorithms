@@ -1,6 +1,7 @@
 import type { AnimationFrame } from "../models/AnimationFrame";
 import type { Edge } from "../models/Edge";
 import type { ExecutionStep } from "../models/ExecutionStep";
+import type { GraphResult } from "../models/GraphResult";
 import { AnimationBuilder } from "./AnimationBuilder";
 
 export class GraphAnimationService {
@@ -26,6 +27,14 @@ export class GraphAnimationService {
                         );
                     }   
                     break;
+                case 'CycleEdge':
+                case 'CycleDetected':
+                    if(step.sourceNodeId && step.targetNodeId){
+                        builder.cycleEdge(
+                            step.sourceNodeId,
+                            step.targetNodeId
+                        );
+                    }
             }
         }
         return builder.build();
@@ -71,5 +80,63 @@ export class GraphAnimationService {
             builder.stronglyConnectedComponent(component);
         }
         return builder.build();
+    }
+
+    static buildTopologicalSortFrames(
+        path: string[]
+    ): AnimationFrame[] {
+        const builder = new AnimationBuilder();
+
+        for (const nodeId of path){
+            builder.topologicalNode(nodeId);
+        }
+        return builder.build();
+    }
+
+    static buildAlgorithmFrames(
+        algorithm: string, 
+        result: GraphResult
+    ): AnimationFrame[] {
+
+        switch(algorithm.toLowerCase()){
+            case "dijkstra":
+            case "astar":
+            case "bellmanford":
+            case "bfs":
+            case "dfs":
+            case "floydwarshall":
+                return this.buildExecutionFrames(
+                    result.executionSteps
+                ).concat(
+                    this.buildShortestPathFrames(
+                        result.shortestPath
+                    )
+                );
+            case "prim":
+            case "kruskal":
+                return this.buildExecutionFrames(
+                    result.executionSteps
+                ).concat(
+                    this.buildSpanningTreeFrames(
+                        result.spanningTree
+                    )
+                );
+            case "kosaraju":
+                return this.buildExecutionFrames(
+                    result.executionSteps
+                ).concat(
+                    this.buildStronglyConnectedComponentsFrames(
+                        result.stronglyConnectedComponents
+                    )
+                );
+            case 'topologicalSort':
+                return this.buildTopologicalSortFrames(result.path);
+            case "cycle":
+                return this.buildExecutionFrames(result.executionSteps);
+            default:
+                return this.buildExecutionFrames(
+                    result.executionSteps
+                );
+        }
     }
 }

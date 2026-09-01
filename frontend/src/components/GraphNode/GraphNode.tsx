@@ -53,6 +53,9 @@ function getClassName(state?: NodeStateType){
         case NodeState.Component:
             className += " component";
             break;
+        case NodeState.Topological:
+            className += " topological";
+            break;
     }
     return className;
 }

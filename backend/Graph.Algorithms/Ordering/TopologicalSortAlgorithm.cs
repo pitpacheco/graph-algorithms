@@ -1,4 +1,3 @@
-using System.ComponentModel;
 using Graph.Core.Interfaces;
 using Graph.Core.Models;
 
@@ -10,44 +9,48 @@ public class TopologicalSortAlgorithm : IGraphAlgorithm
 
     public GraphResult Execute(GraphModel graph, string startNodeId, string? goalNodeId = null)
     {
-        var inDegree = new Dictionary<string, int>();
-
-        foreach(Node node in graph.Nodes)
+        if (graph.Nodes.Count == 0)
         {
-            inDegree[node.Id] = 0;
+            return new GraphResult
+            {
+                Success = false,
+                Message = "The graph is empty."
+            };
         }
 
+        var indegree = graph.Nodes
+                .ToDictionary(node => node.Id, _ => 0);
+        
         foreach(Edge edge in graph.Edges)
         {
-            inDegree[edge.TargetId]++;
+            indegree[edge.TargetId]++;
         }
 
-        var queue = new Queue<string>();
+        var queue = new Queue<string>(
+            indegree
+                .Where(x => x.Value ==0)
+                .Select(x => x.Key)
+        );
 
-        foreach(var item in inDegree)
-        {
-            if(item.Value == 0)
-            {
-                queue.Enqueue(item.Key);
-            }
-        }
-        var result = new GraphResult();
+        var order = new List<string>();
 
         while (queue.Count > 0)
         {
             var current = queue.Dequeue();
-            result.Path.Add(current);
+            order.Add(current);
+            
+            var outgoingEdges = graph.Edges
+                    .Where(e => e.SourceId == current);
 
-            var neighbors = graph.Edges.Where(e => e.SourceId == current);
-            foreach(Edge edge in neighbors)
+            foreach(Edge edge in outgoingEdges)
             {
-                inDegree[edge.TargetId]--;
-                if (inDegree[edge.TargetId]==0)
+                indegree[edge.TargetId]--;
+                if (indegree[edge.TargetId]==0)
                     queue.Enqueue(edge.TargetId);
             }
         }
 
-        if (result.Path.Count != graph.Nodes.Count)
+        if (order.Count != graph.Nodes.Count)
         {
             return new GraphResult
             {
@@ -56,8 +59,12 @@ public class TopologicalSortAlgorithm : IGraphAlgorithm
             };
         }
 
-        result.Success = true;
-        result.Message = "Topological sort completed successfully.";
-        return result;
+        return new GraphResult
+        {
+            Success = true,
+            Message = "Topological sort completed successfully.",
+            Path = order,
+            VisitedNodes = order  
+        };
     }
 }

@@ -24,6 +24,11 @@ export class GraphMapper {
                 state = NodeState.Goal;
             }
 
+            if (state === NodeState.Topological)
+            {
+                 // El estilo se manejara en el componente GraphNode
+            }
+
             return {
                 id: node.id,
                 type:"graphNode",
@@ -82,6 +87,15 @@ export class GraphMapper {
                     strokeWidth: 5
                 }; 
             }
+            if (state === EdgeState.Cycle)
+            {
+                style = {
+                    stroke: "#dc2626",
+                    strokeWidth: 4
+                };
+            }
+
+            
             /*console.log("🔥 FINAL STYLE:", id, style);
             console.log("🔥 EDGE STATE:", id, state);*/
             return {
@@ -93,7 +107,8 @@ export class GraphMapper {
                     animated: state === EdgeState.Relaxed || 
                               state === EdgeState.Traversed || 
                               state === EdgeState.ShortestPath || 
-                              state === EdgeState.SpanningTree, 
+                              state === EdgeState.SpanningTree || 
+                              state === EdgeState.Cycle,
                     labelStyle: {
                         fontWeight: "bold",
                         fontSize: 14

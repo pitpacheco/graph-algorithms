@@ -7,6 +7,7 @@ export const NodeState = {
     Start: "start",
     Goal: "goal",
     Component: "component",
+    Topological: "topological",
 } as const;
 
 export type NodeState = typeof NodeState[keyof typeof NodeState];

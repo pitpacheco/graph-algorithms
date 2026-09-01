@@ -11,8 +11,6 @@ export default function AnimationControls(){
         previous,
         speed,
         setSpeed,
-        frames,
-        currentFrameIndex,
     } = useAnimationContext();
     return (
         <div>

@@ -73,4 +73,34 @@ export class AnimationBuilder {
         this.addFrame();
         return this;
     }
+
+    public reset(): AnimationBuilder {
+        Object.keys(this.currentNodeStates).forEach(
+            key  => delete this.currentNodeStates[key]
+        );
+        
+        Object.keys(this.currentEdgeStates).forEach(
+            key  => delete this.currentEdgeStates[key]
+        );
+
+        this.addFrame();
+        return this;
+    }
+
+    public cycleEdge(
+        sourceId: string,
+        targetId: string,
+    ): AnimationBuilder {
+        this.currentEdgeStates[
+            `${sourceId}-${targetId}`
+        ] = EdgeState.Cycle;
+        this.addFrame();
+        return this;
+    }
+
+    public topologicalNode(nodeId: string): AnimationBuilder {
+        this.currentNodeStates[nodeId] = NodeState.Topological;
+        this.addFrame();
+        return this;
+    }
 }

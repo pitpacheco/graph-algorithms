@@ -8,7 +8,7 @@ export function useExecutionPolling(){
     function stop() {
         if (timer.current) {
             clearInterval(timer.current);
-            timer.current = undefined;
+            //timer.current = undefined;
         }
     }
     
